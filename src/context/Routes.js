@@ -1,39 +1,40 @@
 import React from 'react';
-import { Routes as Router, Route } from 'react-router-dom';
+import { Routes, Route } from 'react-router-dom';
 // Common Routes
-import Layout from '../components/common/Layout.component';
-import NotFound from '../components/common/NotFound.component';
+import NotFound from 'pages/NotFound';
 // Public Website
-import Public from '../components/Public/Public.component';
-import SignIn from '../components/Auth/SignIn.component';
-import SignUp from '../components/Auth/SignUp.component';
-// User Related
-import User from '../components/User/User.component';
-import { DashBoard as UserBoard } from '../components/User/DashBoard.component';
-import Profile from '../components/User/Profile.component';
-// Admin Related
-import Admin from '../components/Admin/Admin.component';
-import { DashBoard as AdminBoard } from '../components/Admin/DashBoard.component';
+import Home from 'pages/Home';
+// AUth Relative
+import Login from 'components/Auth/Login';
+import SignUp from 'components/Auth/SignUp';
+import ForgotPassword from 'components/Auth/ForgotPassword';
+import ResetPassword from 'components/Auth/ResetPassword';
+import Welcome from 'components/Auth/Welcome';
 
-const Routes = () => {
+// User Related
+import User from 'components/User/User';
+import { UserBoard } from 'components/User/DashBoard';
+import Profile from 'components/User/Profile';
+
+const Router = () => {
   return (
-    <Router>
-      <Route exact path="/" element={<Layout />}>
-        <Route path="/" element={<Public />} />
-        <Route path="signin" element={<SignIn />} />
-        <Route path="signup" element={<SignUp />} />
-        <Route path="user" element={<User />}>
-          <Route path="dashboard" element={<UserBoard />} />
-          <Route path="profile" element={<Profile />} />
-        </Route>
-        <Route path="admin" element={<Admin />}>
-          <Route path="dashboard" element={<AdminBoard />} />
-          <Route path="profile" element={<Profile />} />
-        </Route>
-        <Route path="*" element={<NotFound />} />
+    <Routes>
+      <Route path="/" element={<Home />} />
+      <Route path="/home" element={<Home />} />
+      <Route exact path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password/:id/:token" element={<ResetPassword />} />
+      <Route path="/confirm/:token" element={<Welcome />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/signup" element={<SignUp />} />
+
+      <Route path="user" element={<User />}>
+        <Route path="profile" element={<Profile />} />
+        <Route path="dashboard" element={<UserBoard />} />
       </Route>
-    </Router>
+
+      <Route path="*" element={<NotFound />} />
+    </Routes>
   );
 };
 
-export default Routes;
+export default Router;

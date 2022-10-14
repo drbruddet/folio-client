@@ -1,20 +1,26 @@
-import axios from 'axios';
-import authHeader from './auth-header';
+import axios from 'hooks/http-common';
 
-const API_URL = process.env.REACT_APP_API_URL;
+const getPublicContent = () => {
+  return axios.get(`/all`);
+};
 
-class UserService {
-  getPublicContent() {
-    return axios.get(API_URL + 'all');
-  }
+const getUserBoard = () => {
+  return axios.get(`/user`);
+};
 
-  getUserBoard() {
-    return axios.get(API_URL + 'user', { headers: authHeader() });
-  }
+const updateById = (id, values) => {
+  return axios.patch(`/user/${id}`, values);
+};
 
-  getAdminBoard() {
-    return axios.get(API_URL + 'admin', { headers: authHeader() });
-  }
-}
+const getAdminBoard = () => {
+  return axios.get(`/admin`);
+};
 
-export default new UserService();
+const UserService = {
+  getPublicContent,
+  getUserBoard,
+  getAdminBoard,
+  updateById,
+};
+
+export default UserService;

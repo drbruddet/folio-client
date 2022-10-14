@@ -1,3 +1,4 @@
+import React from 'react';
 import { Link } from 'react-router-dom';
 import {
   Avatar,
@@ -11,6 +12,7 @@ import {
   MenuItem,
   MenuDivider,
 } from '@chakra-ui/react';
+import { IoLogOutOutline } from 'react-icons/io5';
 import { ChevronDownIcon } from '@chakra-ui/icons';
 
 const DropdownMenu = ({ title, avatarUrl, links }) => {
@@ -47,6 +49,10 @@ const DropdownMenu = ({ title, avatarUrl, links }) => {
               </div>
             )}
             {index < links.length - 1 && <MenuDivider />}
+            <MenuDivider />
+            <Link to="/signin">
+              <MenuItem icon={<IoLogOutOutline />}>Sign Out</MenuItem>
+            </Link>
           </div>
         ))}
       </MenuList>
